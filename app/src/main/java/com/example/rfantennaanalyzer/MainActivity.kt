@@ -714,7 +714,7 @@ class MainActivity : Activity() {
     private fun wrapScroll(content: View): ScrollView = ScrollView(this).apply {
         isFillViewport = true
         clipToPadding = false
-        addView(content, ScrollView.LayoutParams(-1, -2))
+        addView(content, FrameLayout.LayoutParams(-1, -2))
     }
 
     private fun makeCard(): LinearLayout = LinearLayout(this).apply {
@@ -758,7 +758,7 @@ class MainActivity : Activity() {
     private fun makeNumberInput(value: String, hint: String): EditText = EditText(this).apply {
         setText(value)
         this.hint = hint
-        hintTextColor = TEXT_MUTED
+        setHintTextColor(TEXT_MUTED)
         setTextColor(TEXT_PRIMARY)
         textSize = 14f
         inputType = android.text.InputType.TYPE_CLASS_NUMBER
